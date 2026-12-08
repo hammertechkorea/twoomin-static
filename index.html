@@ -484,6 +484,7 @@
             <button class="tab-btn" onclick="openTab('matx-mini')">M-ATX</button>
             <button class="tab-btn" onclick="openTab('cpu-cooler')">CPU COOLER</button>
             <button class="tab-btn" onclick="openTab('cooling-fan')">COOLING FAN</button>
+            <button class="tab-btn" onclick="openTab('option-parts')">OPTION PARTS</button>
         </div>
     </section>
 
@@ -732,6 +733,25 @@
 
     </div>
 
+    <div id="option-parts" class="tab-content products-grid">
+        <div style="grid-column: 1 / -1; background: linear-gradient(135deg, #0f172a, #1e293b); color: #f8fafc; padding: 18px 24px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; text-align: left;">
+            <div>
+                <span style="display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #38bdf8; margin-bottom: 4px;">TWOMIN OFFICIAL OPTION PARTS</span>
+                <p style="margin: 0; font-size: 15px; color: #e2e8f0;">투민 케이스 전용 확장 브래킷 및 공식 옵션 부품 라인업</p>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="location.href='product-detail.html?model=TE100_HDD_BKT'" style="cursor: pointer;">
+            <div class="card-badge" style="background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff;">TE100 전용 부품</div>
+            <div class="prod-img-slot">
+                <img src="TE100_HDD_BKT_1000x1000.jpg?v=20261208" alt="TE100 전용 HDD Module BKT">
+            </div>
+            <h3>TE100 전용 HDD Module BKT</h3>
+            <p>HDD Server 모드 최대 12베이 확장용 전용 모듈<br>단품 1개 판매 (풀스펙 시 3개) · GPU 최대 360mm 지원</p>
+            <button class="b2b-quote-btn" onclick="event.stopPropagation(); location.href='#b2b-form'">B2B 공급가 문의</button>
+        </div>
+    </div>
+
     <section class="b2b-lead-section" id="b2b-form">
         <div class="lead-container">
             <h2>B2B 비즈니스 및 대량 구매 견적 문의</h2>
@@ -797,6 +817,7 @@
                         <optgroup label="쿨링팬/기타">
                             <option value="AF140">THERMANOVA AF140 PWM (NEW)</option>
                             <option value="AF120">THERMANOVA AF120 PWM DC 3 PACK</option>
+                            <option value="TE100_HDD_BKT">TE100 전용 HDD Module BKT (단품 1개)</option>
                         </optgroup>
                     </select>
                 </div>

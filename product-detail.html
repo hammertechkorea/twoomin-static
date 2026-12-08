@@ -614,6 +614,9 @@
                 </div>
                 
                 <button class="b2b-btn" onclick="location.href='index.html#b2b-form'">B2B 파트너 특별 단가 문의</button>
+
+                <!-- 전용 옵션 부품 / 본품 양방향 연동 카드 -->
+                <div id="related-option-box" style="display: none; margin-top: 16px;"></div>
             </div>
         </section>
 
@@ -767,6 +770,54 @@
                     '수랭 라디에이터': '상단·전면 420mm / 측면 280mm / 후면 140mm',
                     '스토리지 베이': '기본 3.5" × 5 + 2.5" × 1 (옵션 브래킷 시 최대 12베이)',
                     '상단 I/O': 'USB 3.2 Gen2 Type-C × 1, USB 3.0 × 2, USB 2.0 × 2, HD Audio'
+                },
+                related: {
+                    model: 'TE100_HDD_BKT',
+                    tag: 'TE100 전용 확장 옵션 부품',
+                    title: 'TE100 전용 HDD Module BKT',
+                    desc: 'HDD Server 모드 최대 12베이 확장용 (단품 1개 · 풀스펙 시 3개 필요)',
+                    img: 'TE100_HDD_BKT_1000x1000.jpg?v=20261208',
+                    btnText: '자세히 보기 →'
+                }
+            },
+            'TE100_HDD_BKT': {
+                name: 'TE100 전용 HDD Module BKT',
+                category: '옵션 부품',
+                badge: 'TE100 AI MACHINE 전용 옵션 파츠',
+                subtext: 'HDD Server 모드 풀스펙(최대 12베이) 확장을 위한 TE100 전용 스토리지 모듈 · 단품 1개 판매 (풀스펙 시 3개 필요)',
+                img: 'TE100_HDD_BKT_1000x1000.jpg?v=20261208',
+                detailImg: 'TE100_HDD_BKT_detail.jpg?v=20261208',
+                quickSpecs: [
+                    { label: '호환 모델', val: 'TE100 AI MACHINE (전용)' },
+                    { label: '판매 단위', val: 'HDD Module BKT 1개 (단품)' },
+                    { label: '풀스펙 확장', val: '3개 주문 시 최대 12베이 완성' },
+                    { label: 'GPU 호환', val: '장착 시 최대 360 mm 지원' },
+                    { label: '사이즈 / 중량', val: '180 × 115 × 77 mm / 370g' },
+                    { label: '재질 / 제조국', val: '스틸 (SPCC) 블랙 / 중국' }
+                ],
+                marketing: [
+                    { icon: '💾', title: '기본 6베이에서 최대 12베이 풀스펙 서버 확장', desc: 'TE100 AI MACHINE 측면 전용 슬롯에 HDD Module BKT 3개를 추가 장착하면 총 최대 12베이 HDD Server 모드를 완성할 수 있습니다.' },
+                    { icon: '🎮', title: '풀스펙 스토리지 구성에도 최대 360mm GPU 수용', desc: '측면 HDD 모듈을 장착한 상태에서도 최대 360mm 고성능 그래픽카드를 함께 수용합니다.' }
+                ],
+                specs: {
+                    '호환 모델명': 'TE100 AI MACHINE',
+                    '제품명': 'HDD Module BKT',
+                    '사이즈': '180mm × 115mm × 77mm',
+                    '순중량': '370g',
+                    '판매 단위': 'HDD Module BKT 1개',
+                    '풀스펙 구성 기준': '3개 구매 시 측면 6베이 확장 (총 최대 12베이)',
+                    '지원 드라이브': '3.5" HDD / 2.5" SSD',
+                    '장착 시 GPU 최대 길이': '360 mm',
+                    '재질 / 색상': '스틸 (SPCC) / 블랙',
+                    '제조국': '중국'
+                },
+                related: {
+                    model: 'TE100',
+                    tag: '호환 케이스 본품',
+                    title: 'TE100 AI MACHINE',
+                    desc: 'SSI-EEB 풀타워 · 8슬롯 멀티 GPU · 최대 12베이 서버 워크스테이션',
+                    img: 'TE100_1000x1000.jpg?v=20261119b',
+                    btnText: '본품 보러가기 →'
                 }
             },
             'TA400': {
@@ -1590,6 +1641,29 @@
                 item.innerHTML = `<label>${spec.label}</label><span>${spec.val}</span>`;
                 specsGrid.appendChild(item);
             });
+
+            // D-2. 전용 옵션 부품 / 본품 양방향 연동 카드 렌더링
+            const relatedBox = document.getElementById('related-option-box');
+            if (relatedBox) {
+                if (product.related) {
+                    const r = product.related;
+                    relatedBox.style.display = 'block';
+                    relatedBox.innerHTML = `
+                        <div onclick="location.href='product-detail.html?model=${r.model}'" style="cursor:pointer; display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:12px; border:1.5px solid #bae6fd; background:linear-gradient(135deg,#f0f9ff 0%,#ffffff 100%); transition:all 0.2s;" onmouseover="this.style.borderColor='#0284c7'; this.style.boxShadow='0 6px 16px rgba(2,132,199,0.12)';" onmouseout="this.style.borderColor='#bae6fd'; this.style.boxShadow='none';">
+                            <img src="${r.img}" alt="${r.title}" style="width:64px; height:64px; object-fit:contain; border-radius:8px; background:#fff; border:1px solid #e2e8f0; flex-shrink:0;">
+                            <div style="flex:1; min-width:0; text-align:left;">
+                                <div style="font-size:11px; font-weight:800; color:#0284c7; letter-spacing:0.5px; margin-bottom:2px;">${r.tag}</div>
+                                <div style="font-size:15px; font-weight:800; color:#0f172a; margin-bottom:2px;">${r.title}</div>
+                                <div style="font-size:12.5px; color:#475569; line-height:1.35;">${r.desc}</div>
+                            </div>
+                            <span style="flex-shrink:0; padding:8px 13px; border-radius:8px; background:#0284c7; color:#fff; font-size:12.5px; font-weight:700; white-space:nowrap;">${r.btnText}</span>
+                        </div>
+                    `;
+                } else {
+                    relatedBox.style.display = 'none';
+                    relatedBox.innerHTML = '';
+                }
+            }
 
             // E. 마케팅 핵심 특장점 채우기
             document.getElementById('marketing-title-brand').innerText = product.name;
