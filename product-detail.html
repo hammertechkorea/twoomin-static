@@ -620,6 +620,22 @@
             </div>
         </section>
 
+        <!-- 공식 제품 홍보 영상 영역 (TE100 / TA400 등 videoUrl 보유 모델 자동 표시) -->
+        <section id="product-video-section" style="background-color: #fff; padding: 28px 24px 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); margin-bottom: 32px; text-align: center; display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; text-align: left;">
+                <div>
+                    <span style="display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #0284c7; margin-bottom: 4px;">OFFICIAL PRODUCT VIDEO · 1080P 60FPS</span>
+                    <h2 id="product-video-title" style="margin: 0; font-size: 20px; font-weight: 800; color: #0f172a;">공식 제품 소개 영상</h2>
+                </div>
+            </div>
+            <div style="max-width: 920px; margin: 0 auto; border-radius: 12px; overflow: hidden; background: #03060b; box-shadow: 0 12px 32px rgba(15,23,42,0.16);">
+                <video id="product-video-player" controls playsinline preload="metadata" style="width: 100%; display: block; aspect-ratio: 16 / 9; background: #03060b;">
+                    <source id="product-video-source" src="" type="video/mp4">
+                    브라우저가 HTML5 동영상을 지원하지 않습니다.
+                </video>
+            </div>
+        </section>
+
         <!-- 상세 스펙시트 이미지 영역 -->
         <section id="detail-image-section" style="background-color: #fff; padding: 25px 20px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); margin-bottom: 40px; text-align: center; display: none;">
             <!-- 상단 컨트롤 바 (색상 선택 + 확대 버튼) -->
@@ -741,6 +757,7 @@
                 subtext: 'SSI-EEB 지원 · 8슬롯 450mm 멀티 GPU · AF140 PWM 140mm 4팬 & 10CH 팬 허브 기본 탑재',
                 img: 'TE100_1000x1000.jpg',
                 detailImg: 'TE100_detail.jpg',
+                videoUrl: 'videos/TE100_AI_MACHINE.mp4',
                 quickSpecs: [
                     { label: '규격', val: 'AI 워크스테이션 풀타워 (SSI-EEB)' },
                     { label: '외형 치수', val: '530(D) × 248(W) × 550(H) mm' },
@@ -824,6 +841,7 @@
                 name: 'TA400 SHOWCASE',
                 category: '케이스',
                 badge: '2026 NEW SHOWCASE',
+                videoUrl: 'videos/TA400_SHOWCASE.mp4',
                 subtext: '기둥 없는 270° 파노라마 뷰 & 후면 140mm 팬 완벽 호환, 최대 415mm GPU / 179mm CPU 쿨러 지원',
                 colors: ['black', 'white'],
                 defaultColor: 'black',
@@ -1662,6 +1680,23 @@
                 } else {
                     relatedBox.style.display = 'none';
                     relatedBox.innerHTML = '';
+                }
+            }
+
+            // D-3. 공식 제품 홍보 영상 영역 렌더링
+            const videoSection = document.getElementById('product-video-section');
+            const videoPlayer = document.getElementById('product-video-player');
+            const videoSource = document.getElementById('product-video-source');
+            const videoTitle = document.getElementById('product-video-title');
+            if (videoSection && videoPlayer && videoSource) {
+                if (product.videoUrl) {
+                    videoSection.style.display = 'block';
+                    videoTitle.innerText = `${product.name} 공식 소개 영상`;
+                    videoSource.src = product.videoUrl;
+                    videoPlayer.load();
+                } else {
+                    videoSection.style.display = 'none';
+                    videoSource.src = '';
                 }
             }
 
