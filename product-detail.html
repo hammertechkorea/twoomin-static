@@ -8,7 +8,7 @@
     <style>
         /* 기본 스타일 및 네비게이션/푸터 연동 */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans KR', sans-serif; }
-        body { background-color: #f8f9fa; color: #333; }
+        body { background-color: #f8f9fa; color: #333; word-break: keep-all; overflow-wrap: break-word; }
         a { text-decoration: none; color: inherit; }
 
         header {
@@ -119,6 +119,10 @@
             color: #8e8e93;
             margin-bottom: 25px;
             line-height: 1.5;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+            text-wrap: pretty;
+            white-space: pre-line;
         }
         
         /* 퀵 스펙 정보 그리드 */
@@ -338,7 +342,7 @@
             .product-summary { padding: 20px; gap: 25px; }
             .summary-left { max-width: 100%; }
             .summary-right h1 { font-size: 28px; }
-            .summary-right .subtext { font-size: 15px; margin-bottom: 15px; }
+            .summary-right .subtext { font-size: 15px; margin-bottom: 15px; white-space: normal; }
             .quick-specs { grid-template-columns: 1fr; }
             .marketing-section { padding: 40px 20px; }
             .specs-table-section { padding: 20px; }
@@ -754,7 +758,7 @@
                 name: 'TE100 AI MACHINE',
                 category: '케이스',
                 badge: 'AI WORKSTATION FULL-TOWER',
-                subtext: 'SSI-EEB 지원 · 8슬롯 450mm 멀티 GPU · AF140 PWM 140mm 4팬 & 10CH 팬 허브 기본 탑재',
+                subtext: 'SSI-EEB 지원 · 8슬롯 450mm 멀티 GPU\nAF140 PWM 140mm 4팬 & 10CH 팬 허브 기본 탑재',
                 img: 'TE100_1000x1000.jpg',
                 detailImg: 'TE100_detail.jpg?v=20261208b',
                 videoUrl: 'videos/TE100_AI_MACHINE.mp4',
@@ -801,7 +805,7 @@
                 name: 'TE100 전용 HDD Module BKT',
                 category: '옵션 부품',
                 badge: 'TE100 AI MACHINE 전용 옵션 파츠',
-                subtext: 'HDD Server 모드 풀스펙(최대 12베이) 확장을 위한 TE100 전용 스토리지 모듈 · 단품 1개 판매 (풀스펙 시 3개 필요)',
+                subtext: 'HDD Server 모드 최대 12베이 확장용 TE100 전용 스토리지 모듈\n단품 1개 판매 (풀스펙 구성 시 3개 필요)',
                 img: 'TE100_HDD_BKT_1000x1000.jpg?v=20261208b',
                 detailImg: 'TE100_HDD_BKT_detail.jpg?v=20261209b',
                 quickSpecs: [
@@ -842,7 +846,7 @@
                 category: '케이스',
                 badge: '2026 NEW SHOWCASE',
                 videoUrl: 'videos/TA400_SHOWCASE.mp4',
-                subtext: '기둥 없는 270° 파노라마 뷰 & 후면 140mm 팬 완벽 호환, 최대 415mm GPU / 179mm CPU 쿨러 지원',
+                subtext: '기둥 없는 270° 파노라마 뷰 & 후면 140mm 팬 지원\n최대 415mm GPU · 179mm CPU 쿨러 완벽 호환',
                 colors: ['black', 'white'],
                 defaultColor: 'black',
                 img: {
@@ -991,7 +995,7 @@
                 name: 'TA20',
                 category: '케이스',
                 badge: 'OFFICIAL ODD',
-                subtext: '5.25인치 ODD 완벽 지원, 기본에 충실한 비즈니스 사무용 표준 미들타워',
+                subtext: '5.25인치 ODD 완벽 지원\n기본에 충실한 비즈니스 사무용 표준 미들타워',
                 img: 'TA20_1000x1000_4.jpg',
                 detailImg: 'TA20_detail.jpg',
                 quickSpecs: [
@@ -1022,7 +1026,7 @@
                 name: 'TA10',
                 category: '케이스',
                 badge: 'OFFICIAL BASIC',
-                subtext: '사무실 및 공공기관 조립 최적화 탄탄한 기본형 미들타워',
+                subtext: '사무실 및 공공기관 조립 최적화, 탄탄한 기본형 미들타워',
                 img: 'TA10_1000x1000_1.jpg',
                 detailImg: 'TA10_detail.jpg',
                 quickSpecs: [
@@ -1278,7 +1282,7 @@
                 name: 'TM40',
                 category: '케이스',
                 badge: 'OFFICE 가성비',
-                subtext: '회사 및 기업 대량 납품 최적화, 압도적 가성비의 미니 타워',
+                subtext: '회사 및 기업 대량 납품 최적화, 압도적 가성비의 미니타워',
                 colors: ['black', 'white'],
                 img: {
                     'black': 'TM40_black_1000x1000.jpg',
@@ -1406,7 +1410,7 @@
                 name: 'THERMANOVA NOVA 1 PWM RGB',
                 category: '쿨러',
                 badge: 'SMART PWM CONTROL',
-                subtext: '4Pin PWM 스마트 가변 제어, 70mm 슬림·미니 케이스 최적화 플라워형 쿨러',
+                subtext: '4Pin PWM 스마트 가변 제어\n70mm 슬림·미니 케이스 최적화 플라워형 쿨러',
                 img: 'NOVA1_PWM_RGB_1000x1000.jpg',
                 detailImg: 'NOVA1_PWM_detail.jpg',
                 quickSpecs: [
@@ -1473,7 +1477,7 @@
                 name: 'THERMANOVA AF140 PWM',
                 category: '쿨링팬',
                 badge: '74.59 CFM 대풍량 플래그십',
-                subtext: 'Hydraulic Bearing 저소음 설계, 알루미늄 CD 데코 캡 및 데이지체인 지원',
+                subtext: 'Hydraulic Bearing 저소음 설계\n알루미늄 CD 데코 캡 및 데이지체인 지원',
                 colors: ['black', 'white'],
                 defaultColor: 'black',
                 img: {
@@ -1540,7 +1544,7 @@
                 name: 'THERMANOVA TA1225 FRGB',
                 category: '쿨링팬',
                 badge: 'TA100·200·300 전용 호환',
-                subtext: '은은하고 세련된 고정 RGB 조명과 47.5 CFM 쿨링 성능 · TA 시리즈 케이스 전용 배선 규격 (블랙/화이트)',
+                subtext: '은은하고 세련된 고정 RGB 조명과 47.5 CFM 쿨링 성능\nTA 시리즈 케이스 전용 배선 규격 (블랙/화이트)',
                 colors: ['black', 'white'],
                 defaultColor: 'black',
                 img: {
@@ -1592,7 +1596,7 @@
                 name: 'THERMANOVA TS1225 FRGB',
                 category: '쿨링팬',
                 badge: 'TM100·200·300 전용 호환',
-                subtext: '은은하고 세련된 고정 RGB 조명과 47.5 CFM 쿨링 성능 · TM 시리즈 케이스 전용 배선 규격 (블랙/화이트)',
+                subtext: '은은하고 세련된 고정 RGB 조명과 47.5 CFM 쿨링 성능\nTM 시리즈 케이스 전용 배선 규격 (블랙/화이트)',
                 colors: ['black', 'white'],
                 defaultColor: 'black',
                 img: {
@@ -1725,7 +1729,7 @@
             document.getElementById('breadcrumb-category').innerText = product.category;
             document.getElementById('breadcrumb-name').innerText = product.name;
             document.getElementById('product-title').innerText = product.name;
-            document.getElementById('product-subtext').innerText = product.subtext;
+            document.getElementById('product-subtext').textContent = product.subtext;
             document.getElementById('product-badge').innerText = product.badge;
 
             // 제품 메인 이미지 설정 (오브젝트일 경우 기본값 'black' 로드)
